@@ -10,6 +10,7 @@ module "etcd" {
   apply_amazon_ec2_net_utils = var.apply_amazon_ec2_net_utils
 
   instance_volume_config = var.etcd_instance_volume_config
+  metadata_options       = var.etcd_metadata_options
 
   subnet_ids                  = var.private_subnet_ids
   master_security_group_id    = module.master.master_sg_id

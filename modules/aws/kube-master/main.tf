@@ -125,6 +125,15 @@ resource "aws_launch_template" "master" {
   key_name  = var.debug_mode ? var.ssh_key : ""
   user_data = base64encode(data.ignition_config.s3.rendered)
 
+  dynamic "metadata_options" {
+    for_each = var.metadata_options == null ? [] : [var.metadata_options]
+    content {
+      http_tokens                 = metadata_options.value.http_tokens
+      http_endpoint               = metadata_options.value.http_endpoint
+      http_put_response_hop_limit = metadata_options.value.http_put_response_hop_limit
+    }
+  }
+
   block_device_mappings {
     device_name = "/dev/xvda"
 

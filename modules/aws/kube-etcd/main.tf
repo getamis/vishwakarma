@@ -100,6 +100,15 @@ resource "aws_instance" "etcd" {
   user_data                   = data.ignition_config.s3.rendered
   user_data_replace_on_change = true
 
+  dynamic "metadata_options" {
+    for_each = var.metadata_options == null ? [] : [var.metadata_options]
+    content {
+      http_tokens                 = metadata_options.value.http_tokens
+      http_endpoint               = metadata_options.value.http_endpoint
+      http_put_response_hop_limit = metadata_options.value.http_put_response_hop_limit
+    }
+  }
+
   root_block_device {
     volume_size = var.instance_config["root_volume_size"]
     volume_type = var.instance_volume_config.root.type

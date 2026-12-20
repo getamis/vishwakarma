@@ -453,6 +453,26 @@ variable "apply_amazon_ec2_net_utils" {
   default     = true
 }
 
+variable "master_metadata_options" {
+  description = "EC2 instance metadata (IMDS) options for the master launch template. Null leaves the launch settings unchanged."
+  type = object({
+    http_tokens                 = string # optional or required (IMDSv2 only)
+    http_endpoint               = optional(string, "enabled")
+    http_put_response_hop_limit = optional(number, 1)
+  })
+  default = null
+}
+
+variable "etcd_metadata_options" {
+  description = "EC2 instance metadata (IMDS) options for the etcd instances. Null leaves the launch settings unchanged."
+  type = object({
+    http_tokens                 = string # optional or required (IMDSv2 only)
+    http_endpoint               = optional(string, "enabled")
+    http_put_response_hop_limit = optional(number, 1)
+  })
+  default = null
+}
+
 variable "extra_tags" {
   description = "(Optional) Extra AWS tags to be applied to the resources."
   type        = map(string)
