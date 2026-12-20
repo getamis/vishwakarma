@@ -380,6 +380,21 @@ variable "debug_mode" {
   default     = false
 }
 
+variable "metadata_options" {
+  description = "EC2 instance metadata (IMDS) options. Null leaves the launch settings unchanged."
+  type = object({
+    http_tokens                 = string # optional or required (IMDSv2 only)
+    http_endpoint               = optional(string, "enabled")
+    http_put_response_hop_limit = optional(number, 1)
+  })
+  default = null
+
+  validation {
+    condition     = var.metadata_options == null ? true : contains(["optional", "required"], var.metadata_options.http_tokens)
+    error_message = "metadata_options.http_tokens must be \"optional\" or \"required\"."
+  }
+}
+
 variable "extra_tags" {
   description = "Extra AWS tags to be applied to created resources."
   type        = map(string)

@@ -7,6 +7,7 @@ module "master" {
 
   instance_config         = var.master_instance_config
   instance_spot_max_price = var.master_instance_spot_max_price
+  metadata_options        = var.master_metadata_options
 
   role_name                             = var.role_name
   security_group_ids                    = var.security_group_ids
