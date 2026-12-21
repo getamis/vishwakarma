@@ -38,7 +38,7 @@ module "ignition_amazon_ec2_net_utils" {
 }
 
 module "ignition_etcd" {
-  source = "github.com/getamis/terraform-ignition-etcd?ref=v1.31.1.0"
+  source = "github.com/getamis/terraform-ignition-etcd?ref=v1.31.1.1"
 
   name                  = var.name
   containers            = var.containers
